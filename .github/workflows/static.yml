@@ -24,12 +24,13 @@ jobs:
       - name: Extract static game
         run: |
           mkdir -p _site
-          for archive in release-1.zip release-2.zip release-3.zip; do
-            unzip -q "$archive" -d _site
+          for archive in release-1.zip release-2.zip release-3.zip release-4.zip; do
+            unzip -oq "$archive" -d _site
           done
           test -f _site/index.html
           test -f _site/race.mjs
           test -f _site/credits.html
+          grep -q tunnel43 _site/index.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
